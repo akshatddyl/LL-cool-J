@@ -1,0 +1,27 @@
+# Normalize line endings across platforms
+* text=auto eol=lf
+
+# Primary source code (included in GitHub language stats)
+*.java diff=java linguist-language=Java linguist-detectable=true
+*.sh linguist-language=Shell linguist-detectable=true
+
+# Build, container, monitoring, and dashboard config (excluded from stats)
+Dockerfile linguist-detectable=false
+pom.xml linguist-detectable=false
+docker-compose.yml linguist-detectable=false
+prometheus.yml linguist-detectable=false
+grafana-dashboard.json linguist-detectable=false
+
+# Documentation
+*.md linguist-documentation=true
+
+# Binary files
+*.jar binary
+*.class binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.zip binary
+*.gz binary
