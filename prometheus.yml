@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 2s
+
+scrape_configs:
+  - job_name: "java-lb"
+    scrape_interval: 2s
+    static_configs:
+      - targets: ["java-lb:9090"]
