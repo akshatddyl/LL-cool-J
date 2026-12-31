@@ -1,4 +1,7 @@
-![LL-cool-J](./assets/logo.png)
+<p align="center">
+  <img src="./assets/logo.png" alt="LL-cool-J" width="350" />
+</p>
+
 # Layer 4 TCP Load Balancer
 
 A production-grade user-space TCP load balancing proxy that distributes connections across a
