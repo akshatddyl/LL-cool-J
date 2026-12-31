@@ -1,0 +1,34 @@
+services:
+  backend:
+    build: .
+    command: ["java", "-cp", "app.jar", "com.akshatddyl.lb.testutil.DummyBackend", "9000"]
+
+  java-lb:
+    build: .
+    ports:
+      - "8080:8080"
+      - "9091:9090"
+    environment:
+      BACKEND_DNS: backend
+      BACKEND_PORT: "9000"
+      ALGO: LEAST_CONNECTIONS
+    depends_on:
+      - backend
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - java-lb
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    depends_on:
+      - prometheus
